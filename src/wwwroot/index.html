@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DLL 분석기 · WASM Lab</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./lab.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" id="webassembly">
+  <script type="importmap"></script>
+  <script type="module" src="main#[.{fingerprint}].js"></script>
+</head>
+<body data-lab="inspector">
+  <header id="topbar"></header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>DLL 분석기</h1>
+        <p>.NET DLL을 열어 참조 어셈블리, 형식, 메서드 서명을 살펴보세요.</p>
+      </div>
+      <span id="status" role="status">불러오는 중…</span>
+    </div>
+
+    <section id="drop" class="panel drop" aria-labelledby="drop-title">
+      <div>
+        <h2 id="drop-title">DLL 파일을 여기에 끌어다 놓으세요</h2>
+        <p class="hint">.dll · .exe, 최대 64 MB. 파일은 이 기기 안에서만 읽으며 업로드하거나 실행하지 않습니다.</p>
+      </div>
+      <div class="toolbar">
+        <button id="pick" type="button" class="primary" disabled>파일 선택</button>
+        <button id="sample" type="button" disabled>샘플 DLL 열기</button>
+      </div>
+      <input id="file" type="file" accept=".dll,.exe" hidden>
+    </section>
+    <p id="progress" class="muted" role="status"></p>
+    <p id="error" role="alert" hidden></p>
+
+    <div id="result" class="result" hidden>
+      <section class="panel overview" aria-labelledby="asm-name">
+        <h2 id="asm-name"></h2>
+        <p id="asm-counts" class="muted"></p>
+        <dl id="asm-facts" class="facts"></dl>
+        <details class="references" open>
+          <summary id="ref-title"></summary>
+          <ul id="ref-list"></ul>
+        </details>
+      </section>
+
+      <p id="empty-types" class="muted" role="status" hidden></p>
+      <div id="explorer" class="explorer">
+        <section class="panel browser" aria-label="형식 목록">
+          <input id="type-search" type="search" placeholder="형식·네임스페이스 검색" aria-label="형식 또는 네임스페이스 검색" autocomplete="off" spellcheck="false">
+          <label class="check"><input id="show-generated" type="checkbox"> 컴파일러 생성 항목 표시</label>
+          <p id="type-count" class="hint" role="status"></p>
+          <nav id="types" aria-label="네임스페이스별 형식"></nav>
+        </section>
+
+        <section id="detail" class="panel detail" aria-label="형식 상세">
+          <p id="detail-message" class="muted"></p>
+          <div id="detail-body" hidden>
+            <p id="type-namespace" class="muted mono"></p>
+            <h2 id="type-title"></h2>
+            <p id="type-attributes" class="attributes"></p>
+            <code id="type-declaration" class="signature"></code>
+            <p id="type-summary" class="hint muted"></p>
+            <input id="method-search" type="search" placeholder="메서드 이름 검색" aria-label="메서드 이름 검색" autocomplete="off" spellcheck="false">
+            <p id="method-count" class="hint" role="status"></p>
+            <ol id="methods"></ol>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- 샘플은 Webcil 변환 전의 분석기 자체 어셈블리다. -->
+  <Target Name="PublishSample" AfterTargets="Publish">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(PublishDir)wwwroot/sample.dll" />
+  </Target>
+</Project>
