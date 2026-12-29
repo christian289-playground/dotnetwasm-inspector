@@ -32,6 +32,9 @@ async function dropDuringBoot(page) {
 }
 
 await verify(async (page, checkPage) => {
+  const status = await page.textContent('#status');
+  assert.match(status, /\.NET 11\./);
+  console.log(`✓ ${status}`);
   const input = page.locator('#file');
   await input.setInputFiles({ name: 'bad.dll', mimeType: 'application/octet-stream', buffer: Buffer.from('not a managed DLL') });
   await page.waitForSelector('#error');
@@ -40,6 +43,8 @@ await verify(async (page, checkPage) => {
   await page.click('#sample');
   await page.waitForSelector('#result');
   assert.equal(await page.textContent('#asm-name'), 'Inspector');
+  assert.match(await page.textContent('#asm-facts'), /\.NETCoreApp,Version=v11\.0/);
+  assert.match(await page.locator('#ref-list li', { hasText: 'System.Runtime11.' }).first().textContent(), /^System\.Runtime11\.0\.0\.0/);
   await page.check('#show-generated');
   const total = await page.locator('#types button').count();
   assert.match(await page.textContent('#asm-counts'), new RegExp(`형식 ${total}개`));
@@ -56,9 +61,9 @@ await verify(async (page, checkPage) => {
   await checkPage();
   console.log('✓ 잘못된 파일 거부 후 샘플 복구·형식 검색·메서드 서명');
 
-  // .NET 10의 System.IO는 구현 없이 다른 어셈블리로 형식을 전달한다.
+  // .NET 11의 System.IO는 구현 없이 다른 어셈블리로 형식을 전달한다.
   const runtimes = execFileSync('dotnet', ['--list-runtimes'], { encoding: 'utf8' });
-  const [, version, root] = runtimes.match(/^Microsoft\.NETCore\.App (10\.\S+) \[(.+)\]$/m);
+  const [, version, root] = runtimes.match(/^Microsoft\.NETCore\.App (11\.\S+) \[(.+)\]$/m);
   const requests = [];
   const record = request => requests.push(request.url());
   page.on('request', record);

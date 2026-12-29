@@ -236,11 +236,11 @@ typeList.addEventListener('click', event => {
 });
 
 try {
-  const { exports } = await boot(import.meta.resolve('./_framework/dotnet.js'));
+  const { exports, runtime } = await boot(import.meta.resolve('./_framework/dotnet.js'));
   api = exports.Analyzer;
   $('pick').disabled = false;
   $('sample').disabled = false;
-  ready();
+  ready(`실행 준비 완료 · .NET ${runtime.runtimeBuildInfo.productVersion}`);
   if (pendingFile) openFile(pendingFile);
 } catch (error) {
   $('progress').textContent = '';
